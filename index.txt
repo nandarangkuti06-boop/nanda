@@ -1,0 +1,700 @@
+<!doctype html>
+
+<html lang="id">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Gerak Lurus Beraturan — Virtual Praktikum</title>
+
+  <style>
+
+    :root{--bg:#0f1724;--card:#0b1220;--text:#e6eef8;--accent:#7dd3fc}
+
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial; margin:0; background:linear-gradient(180deg,#071029 0%, #081827 100%); color:var(--text)}
+
+    header{padding:18px 24px; display:flex; gap:18px; align-items:center}
+
+    h1{margin:0;font-size:20px}
+
+    .container{display:grid; grid-template-columns:1fr 420px; gap:18px; padding:0 24px 40px}
+
+    .card{background:rgba(255,255,255,0.03); border-radius:12px; padding:14px; box-shadow: 0 6px 18px rgba(2,6,23,0.6)}
+
+    .left{padding:12px}
+
+    .controls{display:flex; gap:10px; align-items:center; margin-bottom:10px}
+
+    label{font-size:13px}
+
+    input[type=range]{width:240px}
+
+    canvas{background:#ffffff04; border-radius:8px; display:block}
+
+    .small{font-size:13px; opacity:0.9}
+
+    .lkpd{line-height:1.5}
+
+    .btn{background:var(--accent); color:#00121a; padding:8px 12px; border-radius:8px; border:none; cursor:pointer}
+
+    footer{padding:12px 24px; font-size:13px; opacity:0.85}
+
+    .row{display:flex; gap:10px; align-items:center}
+
+    .graph-wrap{margin-top:12px}
+
+    pre{white-space:pre-wrap; font-family:inherit}
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Gerak Lurus Beraturan (GLB) — Halaman Praktikum Virtual</h1>
+
+  </header>
+
+  <main class="container">
+
+    <section class="card left">
+
+      <h2>Ringkasan Materi (singkat)</h2>
+
+      <p class="small">Gerak Lurus Beraturan (GLB) adalah gerak benda pada lintasan lurus dengan kecepatan konstan. Persamaan dasar: <strong>s = v × t</strong>, di mana <em>s</em> = perpindahan (m), <em>v</em> = kecepatan (m/s), <em>t</em> = waktu (s). Grafik jarak terhadap waktu untuk GLB adalah garis lurus yang melalui titik asal (jika s(0)=0), gradiennya sama dengan kecepatan.</p>
+
+ 
+
+      <div style="height:12px"></div>
+
+      <h3>Praktikum Virtual — Tujuan</h3>
+
+      <ul class="small">
+
+        <li>Memahami hubungan antara jarak dan waktu pada GLB.</li>
+
+        <li>Mempelajari bagaimana kecepatan konstan menghasilkan garis lurus pada grafik s(t).</li>
+
+      </ul>
+
+ 
+
+      <h3>Kontrol Animasi</h3>
+
+      <div class="controls">
+
+        <div class="row">
+
+          <label for="speed">Kecepatan (m/s): </label>
+
+          <input id="speed" type="range" min="0" max="5" step="0.1" value="1">
+
+          <span id="speed-val">1.0 m/s</span>
+
+        </div>
+
+      </div>
+
+      <div class="controls">
+
+        <button id="play" class="btn">Play</button>
+
+        <button id="pause" class="btn">Pause</button>
+
+        <button id="reset" class="btn">Reset</button>
+
+      </div>
+
+ 
+
+      <h3>Animasi Gerak (Diagram Kartesius)</h3>
+
+      <p class="small">Diagram menggunakan skala terkecil 1 m (ditandai setiap grid). Gunakan slider kecepatan untuk mengubah v.</p>
+
+      <canvas id="scene" width="820" height="240"></canvas>
+
+ 
+
+      <div class="graph-wrap">
+
+        <h3>Grafik Lintasan (view dari atas)</h3>
+
+        <canvas id="path" width="820" height="140"></canvas>
+
+      </div>
+
+ 
+
+      <div class="graph-wrap">
+
+        <h3>Grafik Jarak vs Waktu</h3>
+
+        <canvas id="chart" width="820" height="180"></canvas>
+
+      </div>
+
+ 
+
+    </section>
+
+ 
+
+    <aside class="card" style="height:100%; overflow:auto">
+
+      <h2>LKPD — Lembar Kegiatan Siswa</h2>
+
+      <div class="lkpd small">
+
+        <h4>Informasi Singkat</h4>
+
+        <p>Nama: ____________________  Kelas: ______ Tanggal: ______</p>
+
+        <h4>Alat dan Bahan</h4>
+
+        <ul>
+
+          <li>Komputer atau tablet dengan browser modern</li>
+
+          <li>Halaman praktikum ini (virtual)</li>
+
+        </ul>
+
+ 
+
+        <h4>Langkah Kegiatan</h4>
+
+        <ol>
+
+          <li>Buka halaman praktikum ini.</li>
+
+          <li>Atur kecepatan menggunakan slider (0 &ndash; 5 m/s). Catat nilai kecepatan yang digunakan.</li>
+
+          <li>Tekan <em>Play</em>. Amati pergerakan benda pada diagram kartesius dan perhatikan titik-titik lintasan yang sudah dilalui.</li>
+
+          <li>Catat beberapa pasangan waktu &amp; jarak yang muncul di grafik jarak-waktu (mis. tiap 1 s atau sesuai pengamatan).</li>
+
+          <li>Ulangi untuk minimal 3 nilai kecepatan berbeda (mis. 0.5, 1.5, 3.0 m/s).</li>
+
+        </ol>
+
+ 
+
+        <h4>Format Pencatatan (contoh)</h4>
+
+        <pre>
+
+Kecepatan (m/s):  v = ______
+
+Waktu (s)    Jarak (m)
+
+0            0
+
+1            ______
+
+2            ______
+
+3            ______
+
+4            ______
+
+5            ______
+
+        </pre>
+
+ 
+
+        <h4>Pertanyaan Analisis</h4>
+
+        <ol>
+
+          <li>Apakah grafik jarak terhadap waktu berbentuk garis? Jelaskan hubungannya dengan nilai kecepatan.</li>
+
+          <li>Jika kecepatan digandakan, bagaimana garis pada grafik berubah? Jelaskan secara kuantitatif.</li>
+
+          <li>Hitung gradien grafik (slope) menggunakan dua titik yang Anda catat. Apakah sesuai dengan kecepatan yang dipilih?</li>
+
+        </ol>
+
+ 
+
+        <h4>Refleksi</h4>
+
+        <p>Tuliskan singkat (2-3 kalimat) apa yang Anda pelajari dari praktikum ini:</p>
+
+        <p>_____________________________________________________________________</p>
+
+ 
+
+      </div>
+
+    </aside>
+
+  </main>
+
+  <footer class="card">
+
+    Petunjuk singkat: skala 1 m = 60 px. Titik-titik pada lintasan menunjukkan posisi setiap 0.5 s.
+
+  </footer>
+
+ 
+
+  <script>
+
+    // --- Konfigurasi & state ---
+
+    const pxPerMeter = 60; // 1 m = 60 px (skala)
+
+    const scene = document.getElementById('scene');
+
+    const sctx = scene.getContext('2d');
+
+    const pathCanvas = document.getElementById('path');
+
+    const pctx = pathCanvas.getContext('2d');
+
+    const chart = document.getElementById('chart');
+
+    const cctx = chart.getContext('2d');
+
+ 
+
+    const speedInput = document.getElementById('speed');
+
+    const speedVal = document.getElementById('speed-val');
+
+    const playBtn = document.getElementById('play');
+
+    const pauseBtn = document.getElementById('pause');
+
+    const resetBtn = document.getElementById('reset');
+
+ 
+
+    let v = parseFloat(speedInput.value); // m/s
+
+    let play = false;
+
+    let t = 0; // s
+
+    let lastTime = null;
+
+    let positions = []; // {t, s}
+
+    let pathPoints = []; // positions for path drawing
+
+ 
+
+    speedInput.addEventListener('input', ()=>{ v = parseFloat(speedInput.value); speedVal.textContent = v.toFixed(1)+ ' m/s'; });
+
+ 
+
+    playBtn.addEventListener('click', ()=>{ if(!play){ play=true; lastTime=null; requestAnimationFrame(loop); }});
+
+    pauseBtn.addEventListener('click', ()=>{ play=false; lastTime=null; });
+
+    resetBtn.addEventListener('click', ()=>{ play=false; t=0; positions=[]; pathPoints=[]; lastTime=null; drawAll(); });
+
+ 
+
+    // initialize axes
+
+    function drawAxes(ctx, width, height, yOffset=20, showGrid=true){
+
+      ctx.clearRect(0,0,width,height);
+
+      ctx.save();
+
+      ctx.translate(0,0);
+
+      ctx.strokeStyle = '#345';
+
+      ctx.lineWidth = 1;
+
+      // x-axis
+
+      ctx.beginPath();
+
+      ctx.moveTo(40, height - yOffset);
+
+      ctx.lineTo(width-10, height - yOffset);
+
+      ctx.stroke();
+
+      // y-axis (for scene we show vertical)
+
+      ctx.beginPath();
+
+      ctx.moveTo(40, 10);
+
+      ctx.lineTo(40, height - yOffset);
+
+      ctx.stroke();
+
+ 
+
+      if(showGrid){
+
+        // grid every 1 m horizontally
+
+        const startX = 40;
+
+        let x = startX;
+
+        let meterPx = pxPerMeter;
+
+        let maxMeters = Math.floor((width - startX - 20)/meterPx);
+
+        ctx.fillStyle = '#445';
+
+        ctx.font = '12px monospace';
+
+        for(let m=0; m<=maxMeters; m++){
+
+          x = startX + m*meterPx;
+
+          ctx.beginPath();
+
+          ctx.moveTo(x,10);
+
+          ctx.lineTo(x,height - yOffset);
+
+          ctx.strokeStyle = (m%5===0)?'#2f6':'#254';
+
+          ctx.lineWidth = (m%5===0)?1.2:0.6;
+
+          ctx.stroke();
+
+          // tick label
+
+          ctx.fillStyle = '#9fd8ff';
+
+          ctx.fillText(m + ' m', x+4, height - yOffset + 14);
+
+        }
+
+      }
+
+      ctx.restore();
+
+    }
+
+ 
+
+    function drawScene(){
+
+      const w = scene.width;
+
+      const h = scene.height;
+
+      drawAxes(sctx, w, h, 30, true);
+
+      // draw object on x-axis; origin at x=40
+
+      const originX = 40;
+
+      const baseY = h - 30;
+
+      // draw trail dots (positions every 0.5 s)
+
+      pctx && (null);
+
+      sctx.save();
+
+      sctx.translate(0,0);
+
+      // draw path line on scene
+
+      if(pathPoints.length>0){
+
+        sctx.beginPath();
+
+        for(let i=0;i<pathPoints.length;i++){
+
+          const px = originX + pathPoints[i]*pxPerMeter;
+
+          const py = baseY;
+
+          if(i===0) sctx.moveTo(px,py);
+
+          else sctx.lineTo(px,py);
+
+        }
+
+        sctx.strokeStyle = '#7dd3fc';
+
+        sctx.lineWidth = 2;
+
+        sctx.stroke();
+
+        // draw dots
+
+        for(let i=0;i<pathPoints.length;i++){
+
+          const px = originX + pathPoints[i]*pxPerMeter;
+
+          sctx.beginPath(); sctx.arc(px, baseY, 4,0,Math.PI*2);
+
+          sctx.fillStyle = '#7dd3fc'; sctx.fill();
+
+        }
+
+      }
+
+ 
+
+      // current position
+
+      const sPos = (positions.length>0)? positions[positions.length-1].s : 0;
+
+      const px = originX + sPos*pxPerMeter;
+
+      sctx.beginPath(); sctx.arc(px, baseY, 8,0,Math.PI*2);
+
+      sctx.fillStyle = '#ffec99'; sctx.fill();
+
+      sctx.strokeStyle = '#ffd27f'; sctx.lineWidth = 2; sctx.stroke();
+
+ 
+
+      // label
+
+      sctx.fillStyle = '#cfeefc'; sctx.font = '13px sans-serif';
+
+      sctx.fillText('s = ' + sPos.toFixed(2) + ' m', px+12, baseY - 10);
+
+      sctx.fillText('t = ' + t.toFixed(2) + ' s', px+12, baseY + 6);
+
+ 
+
+      sctx.restore();
+
+    }
+
+ 
+
+    function drawPathCanvas(){
+
+      const w = pathCanvas.width; const h = pathCanvas.height;
+
+      pctx.clearRect(0,0,w,h);
+
+      // draw simple top view horizontal line
+
+      pctx.strokeStyle = '#234'; pctx.lineWidth = 1;
+
+      pctx.beginPath(); pctx.moveTo(20, h/2); pctx.lineTo(w-20, h/2); pctx.stroke();
+
+      // draw ticks every meter
+
+      const start = 20; let maxMeters = Math.floor((w-40)/pxPerMeter);
+
+      pctx.fillStyle = '#afcfe9'; pctx.font = '12px monospace';
+
+      for(let m=0;m<=maxMeters;m++){
+
+        const x = start + m*pxPerMeter;
+
+        pctx.beginPath(); pctx.moveTo(x, h/2 - 6); pctx.lineTo(x, h/2 + 6); pctx.stroke();
+
+        pctx.fillText(m + ' m', x-8, h/2 + 22);
+
+      }
+
+      // draw path & points
+
+      if(pathPoints.length>0){
+
+        pctx.beginPath();
+
+        for(let i=0;i<pathPoints.length;i++){
+
+          const x = start + pathPoints[i]*pxPerMeter;
+
+          const y = h/2;
+
+          if(i===0) pctx.moveTo(x,y); else pctx.lineTo(x,y);
+
+        }
+
+        pctx.strokeStyle = '#7dd3fc'; pctx.lineWidth = 2; pctx.stroke();
+
+        for(let i=0;i<pathPoints.length;i++){
+
+          const x = start + pathPoints[i]*pxPerMeter; pctx.beginPath(); pctx.arc(x,h/2,4,0,Math.PI*2); pctx.fillStyle='#7dd3fc'; pctx.fill();
+
+        }
+
+      }
+
+    }
+
+ 
+
+    function drawChart(){
+
+      const w = chart.width; const h = chart.height;
+
+      cctx.clearRect(0,0,w,h);
+
+      // axes
+
+      cctx.strokeStyle = '#214'; cctx.lineWidth = 1;
+
+      cctx.beginPath(); cctx.moveTo(40,10); cctx.lineTo(40,h-30); cctx.lineTo(w-10,h-30); cctx.stroke();
+
+      cctx.fillStyle = '#bfe9ff'; cctx.font = '12px monospace';
+
+      cctx.fillText('t (s)', w-50, h-12);
+
+      cctx.fillText('s (m)', 6, 18);
+
+ 
+
+      // determine scale: t max from data
+
+      const tMax = Math.max(5, positions.length>0 ? positions[positions.length-1].t : 5);
+
+      const sMax = Math.max(5, positions.reduce((m,p)=>Math.max(m,p.s),0));
+
+ 
+
+      const plotLeft = 40, plotTop = 10, plotRight = w-10, plotBottom = h-30;
+
+      const plotW = plotRight - plotLeft, plotH = plotBottom - plotTop;
+
+ 
+
+      // draw grid lines for integer seconds and meters
+
+      cctx.strokeStyle = '#163'; cctx.lineWidth = 0.6;
+
+      for(let ti=0; ti<=Math.ceil(tMax); ti++){
+
+        const x = plotLeft + (ti/tMax)*plotW;
+
+        cctx.beginPath(); cctx.moveTo(x, plotTop); cctx.lineTo(x, plotBottom); cctx.stroke();
+
+        cctx.fillStyle='#9fd8ff'; cctx.fillText(ti + ' s', x-8, plotBottom+18);
+
+      }
+
+      for(let si=0; si<=Math.ceil(sMax); si++){
+
+        const y = plotBottom - (si/sMax)*plotH;
+
+        cctx.beginPath(); cctx.moveTo(plotLeft, y); cctx.lineTo(plotRight, y); cctx.stroke();
+
+        cctx.fillStyle='#9fd8ff'; cctx.fillText(si + ' m', 4, y+4);
+
+      }
+
+ 
+
+      // plot points & line
+
+      if(positions.length>0){
+
+        cctx.beginPath();
+
+        for(let i=0;i<positions.length;i++){
+
+          const px = plotLeft + (positions[i].t / tMax) * plotW;
+
+          const py = plotBottom - (positions[i].s / sMax) * plotH;
+
+          if(i===0) cctx.moveTo(px,py); else cctx.lineTo(px,py);
+
+        }
+
+        cctx.strokeStyle = '#ffd27f'; cctx.lineWidth = 2; cctx.stroke();
+
+        // points
+
+        for(let i=0;i<positions.length;i++){
+
+          const px = plotLeft + (positions[i].t / tMax) * plotW;
+
+          const py = plotBottom - (positions[i].s / sMax) * plotH;
+
+          cctx.beginPath(); cctx.arc(px,py,3,0,Math.PI*2); cctx.fillStyle='#ffec99'; cctx.fill();
+
+        }
+
+      }
+
+    }
+
+ 
+
+    function drawAll(){ drawScene(); drawPathCanvas(); drawChart(); }
+
+ 
+
+    // animation loop
+
+    function loop(timestamp){
+
+      if(!play) return;
+
+      if(lastTime===null) lastTime = timestamp;
+
+      const dtMs = timestamp - lastTime; lastTime = timestamp;
+
+      const dt = dtMs/1000; // seconds
+
+      // update time & position
+
+      t += dt;
+
+      const sNow = v * t; // s = v t (we start at s(0)=0)
+
+ 
+
+      // push into positions at smaller sampling for smoother chart
+
+      positions.push({t: t, s: sNow});
+
+      // store path points every 0.5 s
+
+      if(pathPoints.length===0 || t - pathPoints[pathPoints.length-1] >= 0.48){
+
+        pathPoints.push(sNow);
+
+      }
+
+ 
+
+      // keep only last 200 points to avoid memory growing
+
+      if(positions.length>600) positions.shift();
+
+      if(pathPoints.length>200) pathPoints.shift();
+
+ 
+
+      drawAll();
+
+      requestAnimationFrame(loop);
+
+    }
+
+ 
+
+    // initial draw
+
+    drawAll();
+
+ 
+
+  </script>
+
+</body>
+
+</html>
+
